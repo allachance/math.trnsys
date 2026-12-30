@@ -1,7 +1,7 @@
 VERSION 18
 
 *******************************************************************************
-*** Type3808-3836 example: a daily sine wave, limited and compared
+*** math example: a daily sine wave, limited and compared
 *******************************************************************************
 
 
@@ -74,10 +74,23 @@ INPUTS 2
 0
 0
 *------------------------------------------------------------------------------
+* Model "Subtraction" (Type 3816)
+*
+
+UNIT 5 TYPE 3816	 Subtraction
+*$UNIT_NAME Subtraction
+*$MODEL Math (Addons)\Arithmetic Operators\Type3816.xmltmf
+INPUTS 2
+2,1	! Sine:Output-1 ->Input-1
+3,1	! Limit:Output-1 ->Input-2
+*** INITIAL INPUT VALUES
+0
+0
+*------------------------------------------------------------------------------
 * Model "Printer" (Type 25)
 *
 
-UNIT 5 TYPE 25	 Printer
+UNIT 6 TYPE 25	 Printer
 *$UNIT_NAME Printer
 *$MODEL Output\Printer\Unformatted\No Units\Type25c.tmf
 PARAMETERS 10
@@ -91,14 +104,16 @@ STOP	! 3 Stop time
 -1	! 8 Print header
 0	! 9 Delimiter
 1	! 10 Print labels
-INPUTS 3
+INPUTS 4
 2,1	! Sine:Output-1 ->Input to be printed-1
 3,1	! Limit:Output-1 ->Input to be printed-2
 4,1	! Greater than:Output ->Input to be printed-3
+5,1	! Subtraction:Output ->Input to be printed-4
 *** INITIAL INPUT VALUES
 Sine
 Limited
 IsOverLimit
+CutOff
 *** External files
 ASSIGN "***.out" 30
 *|? Output file for printed results |1000

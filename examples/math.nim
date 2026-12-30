@@ -9,7 +9,7 @@ import trnrun
 
 import ../vendor/trncode
 
-let deck = newDeck("Type3808-3836 example: a daily sine wave, limited and compared")
+let deck = newDeck("math example: a daily sine wave, limited and compared")
 deck.addControlCards()
 deck["START"] = 0
 deck["STOP"] = 48
@@ -34,11 +34,16 @@ let greater = deck.addComponent("Type3810", name = "Greater than")
 greater.inputs["Input-x"] = sine.outputs[0]
 greater.inputs["Input-y"] = limit.outputs[0]
 
+# The part of the wave that the limit cuts off.
+let subtraction = deck.addComponent("Type3816", name = "Subtraction")
+subtraction.inputs[0] = sine.outputs[0]
+subtraction.inputs[1] = limit.outputs[0]
+
 let printer = deck.addComponent("Type25c", name = "Printer")
 printer.externalFiles[0] = "***.out"
-deck.resize(printer, "Input to be printed", 3)
+deck.resize(printer, "Input to be printed", 4)
 for i, (column, output) in [("Sine", sine.outputs[0]), ("Limited", limit.outputs[0]),
-    ("IsOverLimit", greater.outputs["Output"])]:
+    ("IsOverLimit", greater.outputs["Output"]), ("CutOff", subtraction.outputs[0])]:
   printer.inputs[i] = output
   printer.inputs[i].initialValue = column
 

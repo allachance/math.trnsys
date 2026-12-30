@@ -57,14 +57,6 @@ It installs as `math`. To update it later:
 trn update math
 ```
 
-It replaces the packages `relational-operators`, `arithmetic-operators` and `rounding-limits`, which hold the same Types. If you have them, uninstall them first:
-
-```powershell
-trn uninstall relational-operators
-trn uninstall arithmetic-operators
-trn uninstall rounding-limits
-```
-
 ### Manually
 
 1. Download the `.trnpkg` file from
@@ -81,11 +73,7 @@ Restart TRNSYS Studio, then find the components under:
 ## Usage
 
 Add a component, set its number of inputs if it asks for one, and connect them.
-See the [example deck](examples/math.dck), which limits a sine wave and flags when it is over the limit.
-
-Except for the relational operators, each component takes a variable number of inputs, up to `1000`.
-
-An input that cannot be calculated, such as a division by `0`, the logarithm of `0` or a result over about `1.8e308`, stops the simulation with an error that names the unit, the input and the values allowed.
+See the [example deck](examples/math.dck), which limits a sine wave, flags when it is over the limit and calculates the part cut off.
 
 At the start time, every output is `0`: the calculations start with the first timestep.
 

@@ -1,5 +1,6 @@
 ## Runs decks in TRNSYS, which loads the installed Type3808-3836: run `nimble deploy` first.
-## The trnrun library downloads its own executables on first use. `nimble decks` writes the valid decks.
+## `nimble test` writes the valid decks before each run, with `write_deck.nim`: git ignores them.
+## The trnrun library downloads its own executables on first use.
 
 import std/[math, os, sequtils, strformat, strutils, tables, times, unittest]
 

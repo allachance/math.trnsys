@@ -1,6 +1,6 @@
-## Writes the decks in `tests/dck`, which `test_deck.nim` runs, with TRNCode: `nimble decks`.
+## Writes the decks in `tests/dck`, which `test_deck.nim` runs, with TRNCode: `nimble test` runs it first.
 ##
-## Run it after `nimble deploy`, and commit the decks: TRNCode reads the proformas installed in TRNSYS Studio.
+## Git ignores the decks. Run `nimble deploy` first: TRNCode reads the proformas installed in TRNSYS Studio.
 ## Its name does not start with `t`, or `nimble test` would run it as a test.
 ## Each deck keeps to the five components of the TRNSYS Demo, with its printer.
 
