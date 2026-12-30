@@ -14,7 +14,6 @@ taskRequires "test", "nimpy >= 0.2.1", "https://github.com/NRCan/TRNRun?subdir=l
 taskRequires "dist", "nimpy >= 0.2.1"
 taskRequires "deploy", "nimpy >= 0.2.1"
 taskRequires "example", "nimpy >= 0.2.1", "https://github.com/NRCan/TRNRun?subdir=libraries/nim >= 0.11.1"
-taskRequires "decks", "nimpy >= 0.2.1", "https://github.com/NRCan/TRNRun?subdir=libraries/nim >= 0.11.1"
 
 # Config
 type
@@ -113,15 +112,8 @@ task deploy, "Build the trn package and install it":
   buildPackage()
   exec "trn install " & distDir & "/math-" & version & "-x64.trnpkg"
 
-proc runExample() =
-  runScript("examples/math.nim", @["nimpy", "trnrun"])
-
 task example, "Write the example deck, from the installed proformas, and run it":
-  runExample()
-
-task decks, "Write the example and test decks, from the installed proformas, and run the example":
-  runExample()
-  runScript("tests/write_deck.nim", @["nimpy"])
+  runScript("examples/math.nim", @["nimpy", "trnrun"])
 
 # Git ignores the test decks: write them before each run.
 before test:
