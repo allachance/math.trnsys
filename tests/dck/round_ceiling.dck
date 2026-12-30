@@ -1,0 +1,114 @@
+VERSION 18
+
+*******************************************************************************
+*** Type3808-3836 test: round_ceiling
+*******************************************************************************
+
+
+* CONSTANTS "START, STOP and STEP"
+CONSTANTS 3
+START = 0
+STOP  = 4
+STEP  = 1
+*------------------------------------------------------------------------------
+
+*******************************************************************************
+*** Control cards
+*******************************************************************************
+SIMULATION START STOP STEP
+TOLERANCES 0.001 0.001
+LIMITS 30 30 30
+DFQ 1
+WIDTH 80
+LIST
+SOLVER 0 1 1
+NAN_CHECK 0
+OVERWRITE_CHECK 0
+TIME_REPORT 0
+EQSOLVER 0
+* EQUATIONS "Inputs"
+EQUATIONS 4
+IN1 = 2.1
+IN2 = -2.9
+IN3 = 1.231
+IN4 = 1.1
+*$UNIT_NAME Inputs
+*$UNIT_NUMBER 1
+*------------------------------------------------------------------------------
+* Model "Units" (Type 3828)
+*
+
+UNIT 2 TYPE 3828	 Units
+*$UNIT_NAME Units
+*$MODEL Math (Addons)\Rounding & Limits\Type3828.xmltmf
+PARAMETERS 2
+0.0	! 1 Decimal
+3.0	! 2 Mode
+INPUTS 2
+IN1	! Inputs:IN1 ->Input-1
+IN2	! Inputs:IN2 ->Input-2
+*** INITIAL INPUT VALUES
+0
+0
+*------------------------------------------------------------------------------
+* Model "Hundredths" (Type 3828)
+*
+
+UNIT 3 TYPE 3828	 Hundredths
+*$UNIT_NAME Hundredths
+*$MODEL Math (Addons)\Rounding & Limits\Type3828.xmltmf
+PARAMETERS 2
+2.0	! 1 Decimal
+3.0	! 2 Mode
+INPUTS 1
+IN3	! Inputs:IN3 ->Input-1
+*** INITIAL INPUT VALUES
+0
+*------------------------------------------------------------------------------
+* Model "Tenths" (Type 3828)
+*
+
+UNIT 4 TYPE 3828	 Tenths
+*$UNIT_NAME Tenths
+*$MODEL Math (Addons)\Rounding & Limits\Type3828.xmltmf
+PARAMETERS 2
+1.0	! 1 Decimal
+3.0	! 2 Mode
+INPUTS 1
+IN4	! Inputs:IN4 ->Input-1
+*** INITIAL INPUT VALUES
+0
+*------------------------------------------------------------------------------
+* Model "Printer" (Type 25)
+*
+
+UNIT 5 TYPE 25	 Printer
+*$UNIT_NAME Printer
+*$MODEL Output\Printer\Unformatted\No Units\Type25c.tmf
+PARAMETERS 10
+STEP	! 1 Printing interval
+START	! 2 Start time
+STOP	! 3 Stop time
+30	! 4 Logical unit
+0	! 5 Units printing mode
+0	! 6 Relative or absolute start time
+-1	! 7 Overwrite or Append
+-1	! 8 Print header
+0	! 9 Delimiter
+1	! 10 Print labels
+INPUTS 4
+2,1	! Units:Output-1 ->Input to be printed-1
+2,2	! Units:Output-2 ->Input to be printed-2
+3,1	! Hundredths:Output-1 ->Input to be printed-3
+4,1	! Tenths:Output-1 ->Input to be printed-4
+*** INITIAL INPUT VALUES
+Units_1
+Units_2
+Hundredths_1
+Tenths_1
+*** External files
+ASSIGN "***.out" 30
+*|? Output file for printed results |1000
+*------------------------------------------------------------------------------
+
+END

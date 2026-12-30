@@ -1,0 +1,125 @@
+VERSION 18
+
+*******************************************************************************
+*** Type3808-3836 test: explog
+*******************************************************************************
+
+
+* CONSTANTS "START, STOP and STEP"
+CONSTANTS 3
+START = 0
+STOP  = 4
+STEP  = 1
+*------------------------------------------------------------------------------
+
+*******************************************************************************
+*** Control cards
+*******************************************************************************
+SIMULATION START STOP STEP
+TOLERANCES 0.001 0.001
+LIMITS 30 30 30
+DFQ 1
+WIDTH 80
+LIST
+SOLVER 0 1 1
+NAN_CHECK 0
+OVERWRITE_CHECK 0
+TIME_REPORT 0
+EQSOLVER 0
+* EQUATIONS "Inputs"
+EQUATIONS 3
+SMALL = TIME / 5 - 0.4
+POS   = TIME
+HIGH  = 709.7
+*$UNIT_NAME Inputs
+*$UNIT_NUMBER 1
+*------------------------------------------------------------------------------
+* Model "exp" (Type 3834)
+*
+
+UNIT 2 TYPE 3834	 exp
+*$UNIT_NAME exp
+*$MODEL Math (Addons)\Exponential & Logarithm\Type3834.xmltmf
+INPUTS 3
+SMALL	! Inputs:SMALL ->Input-1
+POS	! Inputs:POS ->Input-2
+HIGH	! Inputs:HIGH ->Input-3
+*** INITIAL INPUT VALUES
+0
+0
+0
+*------------------------------------------------------------------------------
+* Model "ln" (Type 3835)
+*
+
+UNIT 3 TYPE 3835	 ln
+*$UNIT_NAME ln
+*$MODEL Math (Addons)\Exponential & Logarithm\Type3835.xmltmf
+INPUTS 1
+POS	! Inputs:POS ->Input-1
+*** INITIAL INPUT VALUES
+0
+*------------------------------------------------------------------------------
+* Model "log2" (Type 3836)
+*
+
+UNIT 4 TYPE 3836	 log2
+*$UNIT_NAME log2
+*$MODEL Math (Addons)\Exponential & Logarithm\Type3836.xmltmf
+PARAMETERS 1
+2.0	! 1 Base
+INPUTS 1
+POS	! Inputs:POS ->Input-1
+*** INITIAL INPUT VALUES
+0
+*------------------------------------------------------------------------------
+* Model "log10" (Type 3836)
+*
+
+UNIT 5 TYPE 3836	 log10
+*$UNIT_NAME log10
+*$MODEL Math (Addons)\Exponential & Logarithm\Type3836.xmltmf
+PARAMETERS 1
+10.0	! 1 Base
+INPUTS 1
+POS	! Inputs:POS ->Input-1
+*** INITIAL INPUT VALUES
+0
+*------------------------------------------------------------------------------
+* Model "Printer" (Type 25)
+*
+
+UNIT 6 TYPE 25	 Printer
+*$UNIT_NAME Printer
+*$MODEL Output\Printer\Unformatted\No Units\Type25c.tmf
+PARAMETERS 10
+STEP	! 1 Printing interval
+START	! 2 Start time
+STOP	! 3 Stop time
+30	! 4 Logical unit
+0	! 5 Units printing mode
+0	! 6 Relative or absolute start time
+-1	! 7 Overwrite or Append
+-1	! 8 Print header
+0	! 9 Delimiter
+1	! 10 Print labels
+INPUTS 6
+2,1	! exp:Output-1 ->Input to be printed-1
+2,2	! exp:Output-2 ->Input to be printed-2
+2,3	! exp:Output-3 ->Input to be printed-3
+3,1	! ln:Output-1 ->Input to be printed-4
+4,1	! log2:Output-1 ->Input to be printed-5
+5,1	! log10:Output-1 ->Input to be printed-6
+*** INITIAL INPUT VALUES
+exp_1
+exp_2
+exp_3
+ln_1
+log2_1
+log10_1
+*** External files
+ASSIGN "***.out" 30
+*|? Output file for printed results |1000
+*------------------------------------------------------------------------------
+
+END

@@ -1,0 +1,9 @@
+# Python environment for TRNCode, which vendor/trncode.nim calls through nimpy. The Types themselves are built by math.nimble.
+[project]
+name = "math-trnsys"
+version = "0"
+requires-python = ">=3.12"
+dependencies = ["trncode"]
+
+[tool.uv.sources]
+trncode = { path = "../../TRNCode", editable = true }

@@ -1,0 +1,136 @@
+VERSION 18
+
+*******************************************************************************
+*** Type3808-3836 test: tangent
+*******************************************************************************
+
+
+* CONSTANTS "START, STOP and STEP"
+CONSTANTS 3
+START = 0
+STOP  = 4
+STEP  = 1
+*------------------------------------------------------------------------------
+
+*******************************************************************************
+*** Control cards
+*******************************************************************************
+SIMULATION START STOP STEP
+TOLERANCES 0.001 0.001
+LIMITS 30 30 30
+DFQ 1
+WIDTH 80
+LIST
+SOLVER 0 1 1
+NAN_CHECK 0
+OVERWRITE_CHECK 0
+TIME_REPORT 0
+EQSOLVER 0
+* EQUATIONS "Inputs"
+EQUATIONS 2
+SMALL = TIME / 5 - 0.4
+BIG   = TIME + 1
+*$UNIT_NAME Inputs
+*$UNIT_NUMBER 1
+*------------------------------------------------------------------------------
+* Model "tan" (Type 3833)
+*
+
+UNIT 2 TYPE 3833	 tan
+*$UNIT_NAME tan
+*$MODEL Math (Addons)\Trigonometry\Type3833.xmltmf
+PARAMETERS 2
+1.0	! 1 Variation
+1.0	! 2 Angle unit
+INPUTS 2
+SMALL	! Inputs:SMALL ->Input-1
+BIG	! Inputs:BIG ->Input-2
+*** INITIAL INPUT VALUES
+0
+0
+*------------------------------------------------------------------------------
+* Model "arctan" (Type 3833)
+*
+
+UNIT 3 TYPE 3833	 arctan
+*$UNIT_NAME arctan
+*$MODEL Math (Addons)\Trigonometry\Type3833.xmltmf
+PARAMETERS 2
+2.0	! 1 Variation
+0.0	! 2 Angle unit
+INPUTS 2
+SMALL	! Inputs:SMALL ->Input-1
+BIG	! Inputs:BIG ->Input-2
+*** INITIAL INPUT VALUES
+0
+0
+*------------------------------------------------------------------------------
+* Model "tanh" (Type 3833)
+*
+
+UNIT 4 TYPE 3833	 tanh
+*$UNIT_NAME tanh
+*$MODEL Math (Addons)\Trigonometry\Type3833.xmltmf
+PARAMETERS 2
+3.0	! 1 Variation
+0.0	! 2 Angle unit
+INPUTS 2
+SMALL	! Inputs:SMALL ->Input-1
+BIG	! Inputs:BIG ->Input-2
+*** INITIAL INPUT VALUES
+0
+0
+*------------------------------------------------------------------------------
+* Model "arctanh" (Type 3833)
+*
+
+UNIT 5 TYPE 3833	 arctanh
+*$UNIT_NAME arctanh
+*$MODEL Math (Addons)\Trigonometry\Type3833.xmltmf
+PARAMETERS 2
+4.0	! 1 Variation
+0.0	! 2 Angle unit
+INPUTS 1
+SMALL	! Inputs:SMALL ->Input-1
+*** INITIAL INPUT VALUES
+0
+*------------------------------------------------------------------------------
+* Model "Printer" (Type 25)
+*
+
+UNIT 6 TYPE 25	 Printer
+*$UNIT_NAME Printer
+*$MODEL Output\Printer\Unformatted\No Units\Type25c.tmf
+PARAMETERS 10
+STEP	! 1 Printing interval
+START	! 2 Start time
+STOP	! 3 Stop time
+30	! 4 Logical unit
+0	! 5 Units printing mode
+0	! 6 Relative or absolute start time
+-1	! 7 Overwrite or Append
+-1	! 8 Print header
+0	! 9 Delimiter
+1	! 10 Print labels
+INPUTS 7
+2,1	! tan:Output-1 ->Input to be printed-1
+2,2	! tan:Output-2 ->Input to be printed-2
+3,1	! arctan:Output-1 ->Input to be printed-3
+3,2	! arctan:Output-2 ->Input to be printed-4
+4,1	! tanh:Output-1 ->Input to be printed-5
+4,2	! tanh:Output-2 ->Input to be printed-6
+5,1	! arctanh:Output-1 ->Input to be printed-7
+*** INITIAL INPUT VALUES
+tan_1
+tan_2
+arctan_1
+arctan_2
+tanh_1
+tanh_2
+arctanh_1
+*** External files
+ASSIGN "***.out" 30
+*|? Output file for printed results |1000
+*------------------------------------------------------------------------------
+
+END
